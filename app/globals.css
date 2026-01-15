@@ -123,3 +123,61 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* Welcome 文本渐变流动效果 */
+@keyframes shine {
+  to { background-position-x: 200%; }
+}
+.animate-shine {
+  background-size: 200% auto;
+  animation: shine 8s linear infinite;
+}
+
+/* 标题淡入上移动效（用于轮播标题） */
+@keyframes fade-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-slide-in {
+  animation: fade-slide-in 600ms ease both;
+}
+
+/* 滑动渐变进出（用于轮播标题） */
+@keyframes gradient-slide-in {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+    background-position-x: 150%;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    background-position-x: 0%;
+  }
+}
+@keyframes gradient-slide-out {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+    background-position-x: 0%;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-6px);
+    background-position-x: -150%;
+  }
+}
+.animate-gradient-in {
+  background-size: 200% auto;
+  animation: gradient-slide-in 600ms ease both;
+}
+.animate-gradient-out {
+  background-size: 200% auto;
+  animation: gradient-slide-out 600ms ease both;
+}
